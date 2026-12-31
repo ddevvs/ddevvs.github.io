@@ -77,13 +77,15 @@ export function Footer({ onNavigate }: FooterProps) {
               >
                 <LinkedinIcon size={16} />
               </MagneticButton>
-              <span
-                title="GitHub URL placeholder — update PERSONAL_INFO.githubPlaceholder in src/data/portfolio.ts"
-                className="flex h-10 w-10 cursor-not-allowed items-center justify-center rounded-full border border-white/8 bg-white/[0.02] text-[#6c7382]"
-                aria-label="GitHub URL not yet configured"
+              <MagneticButton
+                href={PERSONAL_INFO.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                ariaLabel="GitHub profile"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-[#f5f7fa] transition-colors hover:border-[#22ff88]/60 hover:text-[#22ff88]"
               >
                 <GithubIcon size={16} />
-              </span>
+              </MagneticButton>
               <span
                 title="Email placeholder — update PERSONAL_INFO.emailPlaceholder in src/data/portfolio.ts"
                 className="flex h-10 w-10 cursor-not-allowed items-center justify-center rounded-full border border-white/8 bg-white/[0.02] text-[#6c7382]"

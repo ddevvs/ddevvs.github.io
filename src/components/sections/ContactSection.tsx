@@ -194,20 +194,30 @@ export function ContactSection() {
                 </div>
               </div>
 
-              {/* GitHub placeholder */}
-              <div className="glass-panel flex items-center gap-3.5 rounded-2xl p-4 opacity-90">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-[#a1a8b5]">
-                  <GithubIcon size={18} />
+              {/* GitHub — live verified URL */}
+              <a
+                id="contact-github-link"
+                href={PERSONAL_INFO.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="glass-panel group flex items-center justify-between rounded-2xl p-4 transition-all duration-300 hover:border-[#22ff88]/55"
+              >
+                <div className="flex items-center gap-3.5">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#22ff88]/25 bg-[#22ff88]/10 text-[#22ff88]">
+                    <GithubIcon size={18} />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#6c7382]">
+                      GitHub
+                    </p>
+                    <p className="truncate text-sm font-medium text-[#f5f7fa]">github.com/ddevvs</p>
+                  </div>
                 </div>
-                <div className="min-w-0">
-                  <p className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#6c7382]">
-                    GitHub
-                  </p>
-                  <p className="font-mono-tech truncate text-xs text-[#cbd5e1]">
-                    {PERSONAL_INFO.githubPlaceholder}
-                  </p>
-                </div>
-              </div>
+                <ExternalLink
+                  size={15}
+                  className="text-[#6c7382] transition-colors group-hover:text-[#22ff88]"
+                />
+              </a>
             </div>
           </div>
 

@@ -10,7 +10,7 @@ export const PERSONAL_INFO = {
   graduation: '2026',
   interests: 'AI, Web Development, 3D Experiences, Automation',
   linkedin: 'https://www.linkedin.com/in/ddevvs/',
-  githubPlaceholder: '[ADD_GITHUB_URL]',
+  github: 'https://github.com/ddevvs',
   emailPlaceholder: '[ADD_EMAIL]',
   heroTagline: 'Building intelligent ideas into extraordinary digital experiences.',
   footerQuote: 'Designed with curiosity. Built with code.',
