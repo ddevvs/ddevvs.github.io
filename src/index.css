@@ -1,0 +1,273 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-void: #050505;
+  --color-obsidian: #0a0b0e;
+  --color-charcoal: #111318;
+  --color-surface: #151820;
+  --color-neon: #22ff88;
+  --color-electric: #38bdf8;
+  --color-violet-soft: #8b5cf6;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-void: #050505;
+  --bg-charcoal: #0f1116;
+  --surface-glass: rgba(15, 18, 24, 0.58);
+  --surface-glass-strong: rgba(13, 16, 22, 0.82);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-glow: rgba(34, 255, 136, 0.35);
+  --accent-neon: #22ff88;
+  --accent-blue: #38bdf8;
+  --accent-violet: #8b5cf6;
+  --text-primary: #f5f7fa;
+  --text-secondary: #a1a8b5;
+  --text-muted: #6c7382;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-void);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--bg-void);
+  color: var(--text-primary);
+  overflow-x: clip;
+  min-height: 100vh;
+}
+
+/* Subtle film grain texture so dark surfaces feel cinematic, never flat */
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Typography helpers */
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+}
+
+/* Glass surfaces */
+.glass-panel {
+  background: linear-gradient(
+    145deg,
+    rgba(22, 26, 35, 0.64) 0%,
+    rgba(10, 12, 16, 0.72) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+.glass-nav {
+  background: rgba(8, 10, 14, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 12px 40px rgba(0, 0, 0, 0.55);
+}
+
+.glass-nav-scrolled {
+  background: rgba(5, 6, 9, 0.44);
+  border-color: rgba(255, 255, 255, 0.07);
+}
+
+/* Subtle section ambient lighting */
+.ambient-emerald {
+  background: radial-gradient(
+    circle at center,
+    rgba(34, 255, 136, 0.12) 0%,
+    rgba(34, 255, 136, 0.03) 38%,
+    transparent 70%
+  );
+}
+
+.ambient-blue {
+  background: radial-gradient(
+    circle at center,
+    rgba(56, 189, 248, 0.12) 0%,
+    rgba(56, 189, 248, 0.03) 38%,
+    transparent 70%
+  );
+}
+
+.ambient-violet {
+  background: radial-gradient(
+    circle at center,
+    rgba(139, 92, 246, 0.09) 0%,
+    rgba(139, 92, 246, 0.02) 40%,
+    transparent 70%
+  );
+}
+
+/* Perspective wrapper for interactive 3D cards */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(34, 255, 136, 0.45);
+}
+
+/* Keyframes for subtle CSS animations & WebGL fallbacks */
+@keyframes orbit-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes float-gentle {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes scanline {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes scroll-indicator {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+}
+
+.animate-orbit-slow {
+  animation: orbit-slow 24s linear infinite;
+}
+
+.animate-orbit-reverse {
+  animation: orbit-reverse 18s linear infinite;
+}
+
+.animate-float-gentle {
+  animation: float-gentle 6s ease-in-out infinite;
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 4.5s ease-in-out infinite;
+}
+
+.animate-scroll-dot {
+  animation: scroll-indicator 2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+/* Hide default cursor on desktop only when custom cursor is active */
+@media (pointer: fine) {
+  body.custom-cursor-enabled,
+  body.custom-cursor-enabled a,
+  body.custom-cursor-enabled button,
+  body.custom-cursor-enabled input,
+  body.custom-cursor-enabled textarea,
+  body.custom-cursor-enabled [role="button"] {
+    cursor: none !important;
+  }
+}
+
+/* Focus accessibility */
+:focus-visible {
+  outline: 2px solid var(--accent-neon);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Reduced motion respect */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-orbit-slow,
+  .animate-orbit-reverse,
+  .animate-float-gentle,
+  .animate-pulse-soft,
+  .animate-scroll-dot {
+    animation: none !important;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
